@@ -1,0 +1,35 @@
+# Source officielle des gems Ruby
+source "https://rubygems.org"
+
+# Méthode utilitaire pour les gems hébergées sur GitHub
+git_source(:github) { |repo| "https://github.com/#{repo}.git" }
+
+# Version de Ruby utilisée pour ce projet
+ruby "3.2.2"
+
+# Framework web Ruby on Rails (version 7.1)
+gem "rails", "~> 7.1"
+
+# Adaptateur de base de données SQLite (léger, idéal pour le développement)
+gem "sqlite3", "~> 1.6"
+
+# Serveur web multi-thread Puma
+gem "puma", "~> 6.0"
+
+# Optimisation du temps de démarrage de l'application Rails
+gem "bootsnap", ">= 1.4.4", require: false
+
+# Groupe de gems réservé au développement et aux tests
+group :development, :test do
+  # Génération de données de test réalistes (noms, emails, villes, texte, etc.)
+  gem "faker", "~> 3.2"
+
+  # Débogueur interactif pour Ruby
+  gem "byebug", platforms: %i[mri mingw x64_mingw]
+end
+
+# Groupe de gems réservé au développement
+group :development do
+  # Affiche les erreurs Rails dans le navigateur (page d'exception enrichie)
+  gem "web-console", ">= 4.1.0"
+end
